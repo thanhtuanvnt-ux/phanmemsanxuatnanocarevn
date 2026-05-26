@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { createProductionNorm } from '@/app/actions/production'
 
-interface Order     { id: string; code: string }
+interface Order     { id: string; order_number: string }
 interface Product   { id: string; code: string; name: string }
 interface Material  { id: string; code: string; name: string }
 interface Packaging { id: string; code: string; name: string }
@@ -127,7 +127,7 @@ export function NormForm({ orders, products, materials, packagings, units }: Pro
             >
               <option value="">Chọn đơn hàng...</option>
               {orders.map((o) => (
-                <option key={o.id} value={o.id}>{o.code}</option>
+                <option key={o.id} value={o.id}>{o.order_number}</option>
               ))}
             </select>
           </div>

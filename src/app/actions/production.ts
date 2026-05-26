@@ -1,7 +1,6 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
-import { genCode } from '@/lib/codegen'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
@@ -18,7 +17,6 @@ export async function createProductionNorm(data: {
   if (!user) return { error: 'Chưa đăng nhập' }
 
   const { data: norm, error } = await supabase.from('production_norms').insert({
-    code:          await genCode('DM', 'production_norms'),
     order_id:      data.order_id,
     order_item_id: data.order_item_id || null,
     product_id:    data.product_id || null,
@@ -85,7 +83,6 @@ export async function createProductionOrder(data: {
   if (!user) return { error: 'Chưa đăng nhập' }
 
   const { data: po, error } = await supabase.from('production_orders').insert({
-    code:            await genCode('LSX', 'production_orders'),
     norm_id:         data.norm_id || null,
     order_id:        data.order_id || null,
     product_id:      data.product_id || null,

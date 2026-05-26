@@ -54,7 +54,7 @@ export function NormDetail({ norm, matItems, pkgItems }: Props) {
       <Card>
         <CardHeader><CardTitle className="text-base">Thông tin định mức</CardTitle></CardHeader>
         <CardContent className="grid grid-cols-2 gap-3 text-sm">
-          <div><span className="text-muted-foreground">Đơn hàng:</span> <span className="font-medium">{norm.orders?.code ?? '—'}</span></div>
+          <div><span className="text-muted-foreground">Đơn hàng:</span> <span className="font-medium">{norm.orders?.order_number ?? '—'}</span></div>
           <div><span className="text-muted-foreground">Sản phẩm:</span> <span className="font-medium">{norm.products ? `${norm.products.code} - ${norm.products.name}` : '—'}</span></div>
           <div><span className="text-muted-foreground">Người tạo:</span> <span>{norm.profiles?.full_name ?? '—'}</span></div>
           <div><span className="text-muted-foreground">Ngày tạo:</span> <span>{formatDate(norm.created_at)}</span></div>

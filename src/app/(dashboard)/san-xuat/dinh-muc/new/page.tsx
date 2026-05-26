@@ -10,7 +10,7 @@ export default async function Page() {
 
   const [{ data: orders }, { data: products }, { data: materials }, { data: packagings }, { data: units }] =
     await Promise.all([
-      supabase.from('orders').select('id, code').in('status', ['confirmed', 'in_production']).order('code'),
+      supabase.from('orders').select('id, order_number').in('status', ['approved', 'in_production']).order('order_number'),
       supabase.from('products').select('id, code, name').eq('is_active', true).order('name'),
       supabase.from('materials').select('id, code, name').eq('is_active', true).order('name'),
       supabase.from('packaging_materials').select('id, code, name').eq('is_active', true).order('name'),

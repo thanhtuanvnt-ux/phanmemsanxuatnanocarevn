@@ -42,7 +42,7 @@ export function OrderList({ orders }: Props) {
               >
                 <td className="px-4 py-3">
                   <span className="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded whitespace-nowrap">
-                    {order.code ?? '—'}
+                    {order.order_number ?? '—'}
                   </span>
                 </td>
                 <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
@@ -83,7 +83,7 @@ export function OrderList({ orders }: Props) {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 mb-1 flex-wrap">
                   <span className="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">
-                    {order.code ?? '—'}
+                    {order.order_number ?? '—'}
                   </span>
                   <OrderStatusBadge status={order.status} />
                 </div>

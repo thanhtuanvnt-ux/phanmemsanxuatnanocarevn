@@ -9,7 +9,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const [{ data: norm }, { data: matItems }, { data: pkgItems }] = await Promise.all([
     supabase
       .from('production_norms')
-      .select('*, orders(code), products(code, name), profiles!created_by(full_name)')
+      .select('*, orders(order_number), products(code, name), profiles!created_by(full_name)')
       .eq('id', id)
       .single(),
     supabase

@@ -14,7 +14,9 @@ async function requireAuth() {
 
 // ── Customers ────────────────────────────────────────────────
 
-export async function createCustomer(fd: FormData): Promise<{ error?: string }> {
+export async function createCustomer(
+  fd: FormData,
+): Promise<{ error?: string; customer?: { id: string; name: string } }> {
   try { await requireAuth() } catch { return { error: 'Chưa đăng nhập' } }
   const payload = {
     code:         await genCode('KH', 'customers'),
@@ -26,10 +28,11 @@ export async function createCustomer(fd: FormData): Promise<{ error?: string }> 
     tax_code:     fd.get('tax_code') as string || null,
     notes:        fd.get('notes') as string || null,
   }
-  const { error } = await createAdminClient().from('customers').insert(payload)
+  const { data, error } = await createAdminClient()
+    .from('customers').insert(payload).select('id, name').single()
   if (error) return { error: error.message }
   revalidatePath('/he-thong/khach-hang')
-  return {}
+  return { customer: data }
 }
 
 export async function updateCustomer(id: string, fd: FormData): Promise<{ error?: string }> {

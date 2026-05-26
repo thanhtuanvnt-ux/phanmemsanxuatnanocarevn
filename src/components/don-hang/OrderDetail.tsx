@@ -76,7 +76,7 @@ export function OrderDetail({ order, items, history }: Props) {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap mb-1">
             <span className="font-mono text-sm bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded font-medium">
-              {order.code ?? order.id}
+              {order.order_number ?? order.id}
             </span>
             <OrderStatusBadge status={orderStatus} />
           </div>

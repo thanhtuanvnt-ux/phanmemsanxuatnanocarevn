@@ -10,15 +10,16 @@ export const ROLE_LABELS: Record<UserRole, string> = {
 }
 
 // ── Order Status ───────────────────────────────────────────────
-export type OrderStatus = 'draft' | 'pending_approval' | 'approved' | 'rejected' | 'completed' | 'cancelled'
+export type OrderStatus = 'draft' | 'pending_approval' | 'approved' | 'rejected' | 'in_production' | 'completed' | 'cancelled'
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
-  draft: 'Nháp',
+  draft:            'Nháp',
   pending_approval: 'Chờ duyệt',
-  approved: 'Đã duyệt',
-  rejected: 'Từ chối',
-  completed: 'Hoàn thành',
-  cancelled: 'Huỷ',
+  approved:         'Đã duyệt',
+  rejected:         'Từ chối',
+  in_production:    'Đang sản xuất',
+  completed:        'Hoàn thành',
+  cancelled:        'Huỷ',
 }
 
 // ── Production Order Status ────────────────────────────────────

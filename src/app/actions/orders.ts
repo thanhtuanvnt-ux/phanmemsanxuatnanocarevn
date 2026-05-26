@@ -1,7 +1,6 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
-import { genCode } from '@/lib/codegen'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
@@ -23,7 +22,6 @@ export async function createOrder(data: {
   if (!user) return { error: 'Chưa đăng nhập' }
 
   const { data: order, error } = await supabase.from('orders').insert({
-    code:          await genCode('DH', 'orders'),
     customer_id:   data.customer_id || null,
     delivery_date: data.delivery_date || null,
     notes:         data.notes || null,
@@ -72,6 +70,7 @@ export async function updateOrderStatus(
     pending_approval: 'Gửi duyệt đơn hàng',
     approved:         'Duyệt đơn hàng',
     rejected:         'Từ chối đơn hàng',
+    in_production:    'Bắt đầu sản xuất',
     cancelled:        'Huỷ đơn hàng',
     completed:        'Hoàn thành đơn hàng',
   }

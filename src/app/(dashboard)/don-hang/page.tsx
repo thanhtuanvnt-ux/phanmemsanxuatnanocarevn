@@ -18,10 +18,10 @@ export default async function Page({ searchParams }: PageProps) {
 
   let query = supabase
     .from('orders')
-    .select('id, code, status, notes, delivery_date, created_at, customers(name)')
+    .select('id, order_number, status, notes, delivery_date, created_at, customers(name)')
     .order('created_at', { ascending: false })
 
-  if (q) query = query.ilike('code', `%${q}%`)
+  if (q) query = query.ilike('order_number', `%${q}%`)
   if (status) query = query.eq('status', status)
 
   const { data: orders } = await query

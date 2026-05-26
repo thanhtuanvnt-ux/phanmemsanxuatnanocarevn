@@ -17,7 +17,7 @@ export default async function Page({ searchParams }: PageProps) {
 
   let query = supabase
     .from('production_norms')
-    .select('id, status, notes, created_at, orders(code), products(code, name)')
+    .select('id, status, notes, created_at, orders(order_number), products(code, name)')
     .order('created_at', { ascending: false })
 
   if (status) query = query.eq('status', status)

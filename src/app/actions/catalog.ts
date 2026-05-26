@@ -60,7 +60,9 @@ export async function deleteMaterial(id: string): Promise<{ error?: string }> {
 
 // ── Products ─────────────────────────────────────────────────
 
-export async function createProduct(fd: FormData): Promise<{ error?: string }> {
+export async function createProduct(
+  fd: FormData,
+): Promise<{ error?: string; product?: { id: string; code: string; name: string } }> {
   try { await requireAuth() } catch { return { error: 'Chưa đăng nhập' } }
   const db = createAdminClient()
   const payload = {
@@ -73,10 +75,10 @@ export async function createProduct(fd: FormData): Promise<{ error?: string }> {
     specifications:  fd.get('specifications') as string || null,
     notes:           fd.get('notes') as string || null,
   }
-  const { error } = await db.from('products').insert(payload)
+  const { data, error } = await db.from('products').insert(payload).select('id, code, name').single()
   if (error) return { error: error.message }
   revalidatePath('/danh-muc/thanh-pham')
-  return {}
+  return { product: data }
 }
 
 export async function updateProduct(id: string, fd: FormData): Promise<{ error?: string }> {
